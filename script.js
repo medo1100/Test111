@@ -1,25 +1,16 @@
-
 window.addEventListener("load", () => {
     document.getElementById("loading").style.display = "none";
-});
 
-const API_KEY = "AIzaSyDQiohkQwVbmLNbH9-nIx6FwqS0BvpswAQ";
-const CHANNEL_ID = "UCZVx2gH8c2L3kJcY1x1dL7w";
-const MAX_RESULTS = 12;
-const videosGrid = document.getElementById("videos-grid");
-
-fetch(`https://www.googleapis.com/youtube/v3/search?key=${API_KEY}&channelId=${CHANNEL_ID}&part=snippet,id&order=date&maxResults=${MAX_RESULTS}`)
-    .then(response => response.json())
-    .then(data => {
-        data.items.forEach(item => {
-            if(item.id.videoId){
-                const videoUrl = `https://www.youtube.com/watch?v=${item.id.videoId}`;
-                const videoCard = document.createElement("div");
-                videoCard.classList.add("video-card");
-                videoCard.innerHTML = `<img src="${item.snippet.thumbnails.high.url}" alt="${item.snippet.title}"><h3>${item.snippet.title}</h3>`;
-                videoCard.onclick = () => window.open(videoUrl, "_blank");
-                videosGrid.appendChild(videoCard);
-            }
+    fetch('videos.json')
+        .then(response => response.json())
+        .then(videos => {
+            const grid = document.getElementById('videos-grid');
+            videos.slice(0, 6).forEach(video => {
+                const card = document.createElement('div');
+                card.classList.add('video-card');
+                card.innerHTML = `<img src="${video.thumbnail}" alt="${video.title}"><h3>${video.title}</h3>`;
+                card.onclick = () => window.open(video.url, "_blank");
+                grid.appendChild(card);
+            });
         });
-    })
-    .catch(err => console.log(err));
+});

@@ -1,0 +1,5 @@
+[
+    {"title": "فيديو 1", "thumbnail": "https://i.ytimg.com/vi/VIDEO_ID1/hqdefault.jpg", "url": "https://www.youtube.com/watch?v=VIDEO_ID1"},
+    {"title": "فيديو 2", "thumbnail": "https://i.ytimg.com/vi/VIDEO_ID2/hqdefault.jpg", "url": "https://www.youtube.com/watch?v=VIDEO_ID2"},
+    {"title": "فيديو 3", "thumbnail": "https://i.ytimg.com/vi/VIDEO_ID3/hqdefault.jpg", "url": "https://www.youtube.com/watch?v=VIDEO_ID3"}
+]
